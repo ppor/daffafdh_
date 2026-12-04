@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Daffa Fadhil Arrahman — Portfolio</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      scroll-behavior: smooth;
+    }
+
+    :root {
+      --bg-main: #0b0910;
+      --bg-card: #14111d;
+      --bg-soft: #1d182b;
+      --text-main: #faf9fc;
+      --text-muted: #a7a1b8;
+      --accent: #a855f7;
+      --accent-soft: rgba(168, 85, 247, 0.16);
+      --border: rgba(250, 249, 252, 0.1);
+    }
+
+    body {
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      line-height: 1.65;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(11, 9, 16, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 16px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text-main);
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 700;
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: #c084fc;
+    }
+
+    .contact-pill {
+      color: var(--text-main);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      transition: border-color 0.2s ease, color 0.2s ease;
+    }
+
+    .contact-pill:hover {
+      border-color: var(--accent);
+      color: #e9d5ff;
+    }
+
+    .hero,
+    section.content-sec {
+      scroll-margin-top: 76px;
+    }
+
+    .hero {
+      max-width: 1120px;
+      margin: 0 auto;
+      min-height: calc(100vh - 70px);
+      padding: 48px 28px;
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      align-items: center;
+      gap: 48px;
+    }
+
+    .social-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .social-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: #e9d5ff;
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 600;
+      transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s ease;
+    }
+
+    .social-link:hover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      transform: translateY(-1px);
+    }
+
+    .greet {
+      color: #d8d2e6;
+      font-size: 15px;
+      margin-bottom: 8px;
+    }
+
+    .hero h1 {
+      font-size: clamp(32px, 4.4vw, 50px);
+      font-weight: 800;
+      line-height: 1.12;
+      letter-spacing: -0.8px;
+      margin-bottom: 10px;
+    }
+
+    .hero-sub {
+      color: var(--text-muted);
+      font-size: 14.5px;
+      max-width: 520px;
+      margin-bottom: 14px;
+    }
+
+    .meta-line {
+      color: #d8d2e6;
+      font-size: 13px;
+      margin-bottom: 24px;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn-cv {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 13px 22px;
+      border-radius: 10px;
+      border: 1px solid rgba(192, 132, 252, 0.55);
+      background: linear-gradient(135deg, #9333ea, #7e22ce);
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 14px;
+      transition: transform 0.2s ease, filter 0.2s ease;
+    }
+
+    .btn-cv:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.08);
+    }
+
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 13px 20px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text-main);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 14px;
+      transition: border-color 0.2s ease, color 0.2s ease;
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--accent);
+      color: #e9d5ff;
+    }
+
+    .photo-side {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .photo-ring {
+      width: clamp(280px, 38vw, 430px);
+      aspect-ratio: 1 / 1;
+      border-radius: 50%;
+      padding: 0px;
+      background: linear-gradient(145deg, rgba(168, 85, 247, 0.85), rgba(126, 34, 206, 0.2), rgba(216, 180, 254, 0.5));
+      box-shadow: 0 0 60px rgba(168, 85, 247, 0.22);
+      overflow: hidden;
+    }
+
+    .photo-ring img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: center 65%;
+      background: var(--bg-soft);
+      display: block;
+    }
+
+    section.content-sec {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 68px 28px;
+      border-top: 1px solid var(--border);
+    }
+
+    .sec-tag {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      color: #c084fc;
+      margin-bottom: 6px;
+    }
+
+    .sec-title {
+      font-size: 28px;
+      font-weight: 700;
+      margin-bottom: 24px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+    }
+
+    .card p {
+      color: var(--text-muted);
+      font-size: 14px;
+      margin-bottom: 10px;
+    }
+
+    .card p:last-child { margin-bottom: 0; }
+
+    .item-role {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 4px;
+    }
+
+    .item-meta {
+      font-size: 13px;
+      color: #c084fc;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    ul.bullet-list {
+      padding-left: 18px;
+      color: var(--text-muted);
+      font-size: 14px;
+    }
+
+    ul.bullet-list li {
+      margin-bottom: 7px;
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .chip {
+      font-size: 12px;
+      font-weight: 600;
+      color: #e9d5ff;
+      background: var(--accent-soft);
+      border: 1px solid rgba(168, 85, 247, 0.32);
+      padding: 6px 12px;
+      border-radius: 999px;
+    }
+
+    .cert-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 22px;
+    }
+
+    .cert-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      text-decoration: none;
+      color: inherit;
+      cursor: pointer;
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .cert-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(168, 85, 247, 0.55);
+      box-shadow: 0 12px 32px rgba(168, 85, 247, 0.14);
+    }
+
+    .cert-card:hover .cert-title {
+      color: #c084fc;
+    }
+
+    .cert-thumb {
+      width: 100%;
+      aspect-ratio: 16 / 11;
+      border-radius: 10px;
+      overflow: hidden;
+      background: var(--bg-soft);
+      border: 1px solid rgba(250, 249, 252, 0.08);
+    }
+
+    .cert-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .cert-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text-main);
+      line-height: 1.35;
+      transition: color 0.2s ease;
+    }
+
+    .cert-sub {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    @keyframes sectionSlideDown {
+      0% {
+        opacity: 0.25;
+        transform: translateY(-32px);
+      }
+      75% {
+        opacity: 0.95;
+        transform: translateY(-4px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .nav-pulse {
+      animation: sectionSlideDown 3.0s cubic-bezier(0.25, 0.46, 0.45, 0.94) both;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 13px;
+      padding: 36px 20px 48px;
+      border-top: 1px solid var(--border);
+    }
+
+    @media (max-width: 900px) {
+      .cert-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 860px) {
+      .hero {
+        grid-template-columns: 1fr;
+        text-align: center;
+        min-height: auto;
+        padding-top: 36px;
+        gap: 32px;
+      }
+      .photo-side { order: -1; }
+      .social-row { justify-content: center; }
+      .hero-sub, .meta-line { margin-left: auto; margin-right: auto; }
+      .btn-row { justify-content: center; }
+      .nav-links { gap: 16px; }
+    }
+
+    @media (max-width: 600px) {
+      .cert-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-inner">
+      <a class="brand" href="#home">Daffa Fadhil</a>
+      <nav class="nav-links">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#experience">Experience</a>
+        <a href="#education">Education &amp; Skills</a>
+        <a href="#certificate">Certifications &amp; Copyright</a>
+      </nav>
+      <a class="contact-pill" href="mailto:fadhildaffadh@gmail.com">fadhildaffadh@gmail.com</a>
+    </div>
+  </header>
+
+  <main class="hero" id="home">
+    <div>
+      <div class="social-row" aria-label="Social Media">
+        <a class="social-link" href="https://www.instagram.com/daffafdh_/?utm_source=ig_web_button_share_sheet" target="_blank" rel="noopener noreferrer">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+          <span>Instagram</span>
+        </a>
+        <a class="social-link" href="https://www.linkedin.com/in/daffafdh" target="_blank" rel="noopener noreferrer">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+          <span>LinkedIn</span>
+        </a>
+        <a class="social-link" href="https://www.tiktok.com/@daffadh0?is_from_webapp=1&sender_device=pc" target="_blank" rel="noopener noreferrer">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"/></svg>
+          <span>TikTok</span>
+        </a>
+      </div>
+
+      <p class="greet">Hello all, My Name</p>
+      <h1>Daffa Fadhil Arrahman</h1>
+      <p class="hero-sub">
+        Digital Telecommunications Networks graduate from Politeknik Negeri Malang, former Support Account Manager Intern at PT Telkomsel (REAM Jateng & DIY), and founder of SE.COILL—combining technical, data, and multi-channel business execution.
+      </p>
+      <p class="meta-line">Malang, East Java &bull; fadhildaffadh@gmail.com &bull; 082234447876</p>
+      <div class="btn-row">
+        <a class="btn-cv" href="CV_Daffa Fadhil Arrahman.pdf" download>Download Resume</a>
+        <a class="btn-ghost" href="#experience">Experience</a>
+      </div>
+    </div>
+
+    <div class="photo-side">
+      <div class="photo-ring">
+        <img src="foto.jpg" alt="Profile Photo" />
+      </div>
+    </div>
+  </main>
+
+  <section class="content-sec" id="about">
+    <div class="sec-tag">Professional Summary</div>
+    <h2 class="sec-title">About Me</h2>
+    <div class="card">
+      <p>
+        Hi, I’m Daffa Fadhil Arrahman, a Digital Telecommunications Networks graduate from Politeknik Negeri Malang who enjoys bridging technology, data, and practical business execution. My journey began with building a strong technical foundation in networking and IoT systems, which later led me to an industrial internship as a Support Account Manager at PT Telkomsel (REAM Jateng &amp; DIY), where I handled corporate B2B customer administration, operational data reporting, and internal web development. Building on that experience, I started running SE.COILL, managing multi-channel distribution across Tokopedia, TikTok Shop, and Shopee alongside wholesale supply to partner vape stores. Through both corporate support and hands-on business operations, I’ve developed an analytical, adaptable approach to solving everyday problems and turning ideas into reliable results.
+      </p>
+    </div>
+  </section>
+
+  <section class="content-sec" id="experience">
+    <div class="sec-tag">Work &amp; Internship</div>
+    <h2 class="sec-title">Experience</h2>
+    <div class="grid-2">
+      <div class="card">
+        <div class="item-role">Business Owner</div>
+        <div class="item-meta">SE.COILL &bull; 15 Jan 2025 – Present &bull; Malang, East Java</div>
+        <ul class="bullet-list">
+          <li>Managed multi-channel vape coil distribution across Tokopedia, TikTok Shop, Shopee, and partner vape stores, including wholesale operations.</li>
+          <li>Oversaw pricing, inventory control, order fulfillment, and sales performance tracking across online and retail channels.</li>
+          <li>Built and maintained commercial partnerships with retail vape stores to expand wholesale distribution reach.</li>
+          <li>Designed product branding assets and optimized marketplace campaigns to improve sales conversion.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="item-role">Support Account Manager REAM Jateng &amp; DIY (Intern)</div>
+        <div class="item-meta">PT. Telkomsel &bull; 1 July 2024 – 31 October 2024 &bull; Semarang, Central Java</div>
+        <ul class="bullet-list">
+          <li>Supported the management of corporate B2B accounts, including customer data administration and coordination of B2B service requirements.</li>
+          <li>Managed and processed Vaccine Monitoring System (VMS) data for reporting and operational purposes.</li>
+          <li>Assisted in the preparation of corporate cooperation documents and contract forms.</li>
+          <li>Managed content for the corporate Instagram account (@enterprisejtd) as part of the company's communication strategy.</li>
+          <li>Participated in the development of a Corporate Postpaid SIM Card Registration Web System using HTML and CSS.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="content-sec" id="education">
+    <div class="sec-tag">Academic &amp; Competencies</div>
+    <h2 class="sec-title">Education &amp; Skills</h2>
+    <div class="grid-2">
+      <div class="card">
+        <div class="item-role">Education</div>
+        <div class="item-meta">Academic Background</div>
+        <p><strong style="color:#faf9fc;">Politeknik Negeri Malang</strong> (Aug 2021 – Nov 2025)<br />Diploma 4 – Jaringan Telekomunikasi Digital</p>
+        <p><strong style="color:#faf9fc;">SMK Telkom Malang</strong> (Jul 2018 – Jun 2021)<br />Teknik Komputer dan Jaringan</p>
+      </div>
+
+      <div class="card">
+        <div class="item-role">Skills</div>
+        <div class="item-meta">Business, Data, Network &amp; Soft Skills</div>
+        <div class="chips">
+          <span class="chip">Business Development &amp; Sales Support</span>
+          <span class="chip">Customer Relationship Management</span>
+          <span class="chip">Data Processing &amp; Reporting</span>
+          <span class="chip">Microsoft Office</span>
+          <span class="chip">Google Workspace</span>
+          <span class="chip">Windows Server</span>
+          <span class="chip">IP Static</span>
+          <span class="chip">DNS &amp; DHCP</span>
+          <span class="chip">Communication &amp; Teamwork</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="content-sec" id="certificate">
+    <div class="sec-tag">Credentials &amp; IP</div>
+    <h2 class="sec-title">Certifications &amp; Copyright</h2>
+
+    <div class="cert-grid">
+      <a class="cert-card" href="STAFF%20OPERASI%20LAYANAN%20IT%20BNSP.pdf" target="_blank" rel="noopener noreferrer">
+        <div class="cert-thumb">
+          <img src="STAFF%20OPERASI%20LAYANAN%20IT%20BNSP_page-0001.jpg" alt="IT Operation Service Staff Certificate" />
+        </div>
+        <div>
+          <div class="cert-title">IT Operation Service Staff</div>
+          <div class="cert-sub">BNSP &bull; Jun 2026 – Jun 2029</div>
+        </div>
+      </a>
+
+      <a class="cert-card" href="Daffa%20Fadhil%20Arrahman_toeic.pdf" target="_blank" rel="noopener noreferrer">
+        <div class="cert-thumb">
+          <img src="Daffa%20Fadhil%20Arrahman_toeic_page-0001.jpg" alt="TOEIC Listening and Reading Certificate" />
+        </div>
+        <div>
+          <div class="cert-title">TOEIC Listening and Reading (Score: 505)</div>
+          <div class="cert-sub">ETS / PT International Test Center &bull; May 2026 – May 2028</div>
+        </div>
+      </a>
+
+      <a class="cert-card" href="HKI_Daffa%20Fadhil%20Arrahaman_2026.pdf" target="_blank" rel="noopener noreferrer">
+        <div class="cert-thumb">
+          <img src="HKI_Daffa%20Fadhil%20Arrahaman_2026_page-0001.jpg" alt="Copyright Registration DJKI" />
+        </div>
+        <div>
+          <div class="cert-title">Copyright Registration — IoT Air Quality System</div>
+          <div class="cert-sub">DJKI &bull; Nov 2026</div>
+        </div>
+      </a>
+
+      <a class="cert-card" href="IDN_Certificate_Basic_Networking.pdf" target="_blank" rel="noopener noreferrer">
+        <div class="cert-thumb">
+          <img src="IDN_Certificate_Basic_Networking_page-0001.jpg" alt="Basic Networking Certificate" />
+        </div>
+        <div>
+          <div class="cert-title">Basic Networking Certificate</div>
+          <div class="cert-sub">ID-Networkers (IDN) &bull; Network Fundamentals</div>
+        </div>
+      </a>
+
+      <a class="cert-card" href="Dicoding_Project_Management_Certificate.pdf" target="_blank" rel="noopener noreferrer">
+        <div class="cert-thumb">
+          <img src="Dicoding_Project_Management_Certificate_page-0001.jpg" alt="Belajar Dasar Manajemen Proyek Certificate" />
+        </div>
+        <div>
+          <div class="cert-title">Belajar Dasar Manajemen Proyek</div>
+          <div class="cert-sub">Dicoding &bull; Oct 2026</div>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <footer>
+    Daffa Fadhil Arrahman &bull; Malang, East Java
+  </footer>
+
+  <script>
+    document.querySelectorAll('.nav-links a[href^="#"]').forEach((link) => {
+      link.addEventListener("click", (e) => {
+        const targetId = link.getAttribute("href");
+        const targetEl = document.querySelector(targetId);
+        if (!targetEl) return;
+
+        e.preventDefault();
+        targetEl.scrollIntoView({ behavior: "smooth", block: "start" });
+
+        targetEl.classList.remove("nav-pulse");
+        void targetEl.offsetWidth;
+        targetEl.classList.add("nav-pulse");
+
+        setTimeout(() => {
+          targetEl.classList.remove("nav-pulse");
+        }, 3050);
+      });
+    });
+  </script>
+</body>
+</html>
